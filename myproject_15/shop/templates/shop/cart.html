@@ -1,0 +1,23 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<h1>Ваша корзина</h1>
+
+<table>
+    <tr>
+        <th>Назва</th>
+        <th>Кількість</th>
+        <th>Ціна</th>
+    </tr>
+    {% for item in cart_items %}
+    <tr>
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.count }}</td>
+        <td>{{ item.product.price|floatformat:2 }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<h3>Загалом: {{ total }} грн</h3>
+
+<a href="{% url 'send_email' %}">📧 Підтвердити покупку (надіслати email)</a>
+{% endblock %}

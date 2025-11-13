@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Мій магазин</title>
+    <style>
+        body { font-family: Arial; margin: 20px; background-color: #fafafa; }
+        .products { display: flex; gap: 20px; flex-wrap: wrap; }
+        .product { border: 1px solid #ddd; padding: 10px; border-radius: 10px; background: #fff; width: 200px; text-align: center; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ccc; text-align: center; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="{% url 'home' %}">🏠 Головна</a> |
+        <a href="{% url 'cart' %}">🛒 Кошик</a>
+    </nav>
+    <hr>
+    {% block content %}{% endblock %}
+</body>
+</html>

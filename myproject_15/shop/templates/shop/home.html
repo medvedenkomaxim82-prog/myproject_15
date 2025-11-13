@@ -1,0 +1,13 @@
+{% extends 'shop/base.html' %}
+{% block content %}
+<h1>Магазин</h1>
+<div class="products">
+    {% for product in products %}
+        <div class="product">
+            <h3>{{ product.name }}</h3>
+            <p>Ціна: {{ product.price }} грн</p>
+            <a href="{% url 'add_to_cart' product.id %}">🛒 Додати в кошик</a>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}
